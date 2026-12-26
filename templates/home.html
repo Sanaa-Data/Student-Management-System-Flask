@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="/static/style.css" >
+</head>
+
+<body>
+
+    <h1>Welcome to Student Management System</h1>
+    <p>Please complete the form to register as a student.</p>
+
+    <h2>Student Registration</h2>
+
+    <form action="/add_student" method="POST">
+
+        <label>Full Name:</label>
+        <input type="text" name="student_name" required>
+
+        <br><br>
+
+        <label>Major:</label>
+        <input type="text" name="major" required>
+
+        <br><br>
+
+        <label>GPA:</label>
+        <input type="number" name="gpa" step="0.01"
+               min="0" max="4" required>
+
+        <br><br>
+
+        <button type="submit">Register Student</button>
+
+    </form>
+
+</body>
+</html>
