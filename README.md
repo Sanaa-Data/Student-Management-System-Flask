@@ -61,6 +61,8 @@ Student-Management-System-Flask/
 
    - Student Page: `http://127.0.0.1:5000/`
    - Admin Dashboard: `http://127.0.0.1:5000/admin`
+
+
 9.## Screenshots
 
 ### Home Page
