@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+<meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link  rel="stylesheet" href="/static/style.css">
+    </head>
+
+<body>
+
+    <h1>Student Management Dashboard</h1>
+    <p>Manage registered students.</p>
+<h2>Add New Student</h2>
+
+<form action="/admin/add_student" method="POST">
+
+    <label>Full Name:</label>
+    <input type="text" name="student_name" required>
+
+    <label>Major:</label>
+    <input type="text" name="major" required>
+
+    <label>GPA:</label>
+    <input type="number" name="gpa"
+           step="0.01" min="0" max="4" required>
+
+    <button type="submit">Add Student</button>
+
+</form>
+{% if edit_student %}
+
+<h2>Edit Student</h2>
+
+<form action="/update_student/{{ edit_student[0] }}" method="POST">
+
+    <label>Full Name:</label>
+    <input type="text" name="student_name"
+           value="{{ edit_student[1] }}" required>
+
+    <label>Major:</label>
+    <input type="text" name="major"
+           value="{{ edit_student[2] }}" required>
+
+    <label>GPA:</label>
+    <input type="number" name="gpa"
+           step="0.01" min="0" max="4"
+           value="{{ edit_student[3] }}" required>
+
+    <button type="submit">Save Changes</button>
+
+</form>
+
+{% endif %}
+
+<table>
+    <tr>
+<th>ID</th>
+<th>Name</th>
+<th>Major</th>
+<th>GPA</th>
+<th>Actions</th>
+    </tr>
+    {% for student in students %}
+    <tr>
+        <td>{{ student[0] }}</td>
+           <td>{{ student[1] }}</td>
+              <td>{{ student[2] }}</td>
+                 <td>{{ student[3] }}</td>
+              <td>
+                <form action="/edit_student/{{ student[0] }}" method="POST">
+
+                 <button type="submit">Edit</button>
+                   </form>
+                 <form action="/delete_student/{{ student[0] }}" method="POST">
+                 <button type="submit">Delete</button>
+                 </form>
+              </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+
+</html>
