@@ -1,0 +1,116 @@
+
+/* Applies box-sizing to all elements */
+* {
+    box-sizing: border-box;
+}
+
+/* General Page */
+body {
+    background-color: #051F20; /* Sets the page background color */
+    font-family: Arial, sans-serif; /* Sets the font style */
+    color: #FFFEF8; /* Sets the default text color */
+    padding: 40px; /* Adds space inside the page */
+    text-align: center; /* Centers the text */
+}
+
+/* Headings */
+h1 {
+    color: #DAF1DE; /* Sets the main heading color */
+}
+
+h2 {
+    color: #D4B87A; /* Sets the secondary heading color */
+    margin-top: 35px; /* Adds space above the heading */
+}
+
+/* Form */
+form {
+    background-color: #DAF1DE; /* Sets the form background */
+    color: #051F20; /* Sets the text color inside the form */
+    width: 350px; /* Sets the form width */
+    margin: 25px auto; /* Centers the form and adds outside spacing */
+    padding: 30px; /* Adds space inside the form */
+    border-radius: 12px; /* Rounds the form corners */
+}
+
+/* Labels */
+label {
+    display: block; /* Places each label on a separate line */
+    text-align: left; /* Aligns labels to the left */
+    margin-top: 12px; /* Adds space above each label */
+    font-weight: bold; /* Makes labels bold */
+}
+
+/* Inputs */
+input {
+    width: 90%; /* Sets the input width */
+    padding: 10px; /* Adds space inside the input */
+    margin: 8px 0; /* Adds vertical spacing */
+    border: 1px solid #ccc; /* Adds a light gray border */
+    border-radius: 6px; /* Rounds input corners */
+}
+
+/* Buttons */
+button {
+    display: inline-block; /* Allows buttons to appear side by side */
+    background-color: #051F20; /* Sets the button background */
+    color: white; /* Sets the button text color */
+    padding: 12px 20px; /* Adds space inside the button */
+    margin-top: 15px; /* Adds space above the button */
+    border: none; /* Removes the default border */
+    border-radius: 6px; /* Rounds button corners */
+    cursor: pointer; /* Changes the cursor when hovering */
+}
+
+/* Button Hover Effect */
+button:hover {
+    background-color: #D4B87A; /* Changes the background when hovering */
+    color: #051F20; /* Changes the text color when hovering */
+}
+
+/* Edit and Delete Forms */
+td form {
+    display: inline-block; /* Places the forms side by side */
+    width: auto; /* Uses the required width */
+    margin: 0 5px; /* Adds horizontal spacing */
+    padding: 0; /* Removes form padding */
+    background: transparent; /* Removes the form background */
+}
+
+/* Table Cells */
+td {
+    padding: 12px; /* Adds space inside table cells */
+}
+
+/* Buttons Inside the Table */
+td button {
+    margin: 0; /* Removes extra top margin */
+}
+
+/* Students Table */
+table {
+    width: 85%; /* Sets the table width */
+    margin: 30px auto; /* Centers the table */
+    border-collapse: collapse; /* Combines table borders */
+    background-color: #DAF1DE; /* Sets the table background */
+    color: #051F20; /* Sets the table text color */
+    border-radius: 10px; /* Rounds table corners */
+    overflow: hidden; /* Keeps content inside rounded corners */
+}
+
+/* Table Header */
+th {
+    background-color: #D4B87A; /* Sets the header background */
+    padding: 15px; /* Adds space inside header cells */
+}
+
+/* Table Cells */
+td {
+    padding: 12px; /* Adds space inside each cell */
+    border-bottom: 1px solid #ccc; /* Adds a bottom border */
+}
+
+/* Table Hover Effect */
+tr:hover {
+    background-color: #FFFEF8; /* Changes the row background when hovering */
+}
