@@ -70,7 +70,7 @@ Student-Management-System-Flask/
 ![Admin](screenshots/admin-add.jpg)
 
 ### Edit Student
-![Edit](screenshots/admin.edit.jpg)
+![Edit](screenshots/admin.edit.jpeg)
 
 ## Author
 
