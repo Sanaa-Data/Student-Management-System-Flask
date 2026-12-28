@@ -1,85 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
-
-    <head>
-<meta charset="UTF-8">
+<head>
+    <meta charset="UTF-8">
     <title>Admin Dashboard</title>
-    <link  rel="stylesheet" href="/static/style.css">
-    </head>
-
+    <link rel="stylesheet" href="/static/style.css">
+</head>
 <body>
 
     <h1>Student Management Dashboard</h1>
     <p>Manage registered students.</p>
-<h2>Add New Student</h2>
 
-<form action="/admin/add_student" method="POST">
+    <!-- Add New Student -->
+    <h2>Add New Student</h2>
+    <form action="/admin/add_student" method="POST">
+        <div class="field">
+            <label>Full Name:</label>
+            <input type="text" name="student_name" required>
+        </div>
 
-    <label>Full Name:</label>
-    <input type="text" name="student_name" required>
+        <div class="field">
+            <label>Major:</label>
+            <input type="text" name="major" required>
+        </div>
 
-    <label>Major:</label>
-    <input type="text" name="major" required>
+        <div class="field field-small">
+            <label>GPA:</label>
+            <input type="number" name="gpa" step="0.01" min="0" max="4" required>
+        </div>
 
-    <label>GPA:</label>
-    <input type="number" name="gpa"
-           step="0.01" min="0" max="4" required>
+        <button type="submit">Add Student</button>
+    </form>
 
-    <button type="submit">Add Student</button>
+    <!-- Edit Student -->
+    {% if edit_student %}
+    <h2>Edit Student</h2>
+    <form action="/update_student/{{ edit_student[0] }}" method="POST">
+        <div class="field">
+            <label>Full Name:</label>
+            <input type="text" name="student_name" value="{{ edit_student[1] }}" required>
+        </div>
 
-</form>
-{% if edit_student %}
+        <div class="field">
+            <label>Major:</label>
+            <input type="text" name="major" value="{{ edit_student[2] }}" required>
+        </div>
 
-<h2>Edit Student</h2>
+        <div class="field field-small">
+            <label>GPA:</label>
+            <input type="number" name="gpa" step="0.01" min="0" max="4" value="{{ edit_student[3] }}" required>
+        </div>
 
-<form action="/update_student/{{ edit_student[0] }}" method="POST">
+        <button type="submit">Save Changes</button>
+    </form>
+    {% endif %}
 
-    <label>Full Name:</label>
-    <input type="text" name="student_name"
-           value="{{ edit_student[1] }}" required>
+    <!-- Search -->
+    <h2>Students List</h2>
+    <form class="search-form" action="/search_student" method="GET">
+        <input type="text" name="search" placeholder="Search by name or major...">
+        <button type="submit">Search</button>
+    </form>
 
-    <label>Major:</label>
-    <input type="text" name="major"
-           value="{{ edit_student[2] }}" required>
-
-    <label>GPA:</label>
-    <input type="number" name="gpa"
-           step="0.01" min="0" max="4"
-           value="{{ edit_student[3] }}" required>
-
-    <button type="submit">Save Changes</button>
-
-</form>
-
-{% endif %}
-
-<table>
-    <tr>
-<th>ID</th>
-<th>Name</th>
-<th>Major</th>
-<th>GPA</th>
-<th>Actions</th>
-    </tr>
-    {% for student in students %}
-    <tr>
-        <td>{{ student[0] }}</td>
-           <td>{{ student[1] }}</td>
-              <td>{{ student[2] }}</td>
-                 <td>{{ student[3] }}</td>
-              <td>
+    <!-- Table -->
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Major</th>
+            <th>GPA</th>
+            <th>Actions</th>
+        </tr>
+        {% for student in students %}
+        <tr>
+            <td>{{ student[0] }}</td>
+            <td>{{ student[1] }}</td>
+            <td>{{ student[2] }}</td>
+            <td>{{ student[3] }}</td>
+            <td>
                 <form action="/edit_student/{{ student[0] }}" method="POST">
-
-                 <button type="submit">Edit</button>
-                   </form>
-                 <form action="/delete_student/{{ student[0] }}" method="POST">
-                 <button type="submit">Delete</button>
-                 </form>
-              </td>
-    </tr>
-    {% endfor %}
-</table>
+                    <button type="submit">Edit</button>
+                </form>
+                <form action="/delete_student/{{ student[0] }}" method="POST">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
 
 </body>
-
 </html>
