@@ -69,7 +69,7 @@ Student-Management-System-Flask/
 ![Home](screenshots/homepage.jpg)
 
 ### Admin Page
-![Admin](screenshots/admin-Dasboard.png)
+![Admin](screenshots/admin_Dashboard.png)
 
 
 
