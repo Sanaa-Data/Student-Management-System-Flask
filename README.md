@@ -69,10 +69,9 @@ Student-Management-System-Flask/
 ![Home](screenshots/homepage.jpg)
 
 ### Admin Page
-![Admin](screenshots/admin-add.jpg)
+![Admin](screenshots/admin-Dasboard.png)
 
-### Edit Student
-![Edit](screenshots/admin.edit.jpeg)
+
 
 ## Author
 
