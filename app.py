@@ -86,6 +86,14 @@ def update_student(id):
 
 
 
+@app.route('/search_student',methods=['GET'])
+def search_student():
+    search = request.args.get('search')
+    sql = "SELECT * FROM students WHERE Major LIKE %s OR Name LIKE %s"
+    mycursor.execute(sql,('%'+ search +'%', '%' +search+'%'))
+    students=mycursor.fetchall()
+    return render_template('admin.html', students=students)
+
 
 
 
